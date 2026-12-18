@@ -41,4 +41,4 @@ if __name__ == "__main__":
 
         window.mainloop()
     except Exception as e:
-        log.critical("ERROR AT MAIN: " + e)
+        log.critical("ERROR AT MAIN: %s", e, exc_info=True)

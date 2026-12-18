@@ -16,7 +16,7 @@ macOS note (from upstream maintainer): There is limited Mac-specific testing bec
 
    python compile_onedir.py
 
-   macOS uses PyInstaller --onedir (not --onefile): onefile bundles re-launch themselves after unpacking, which looks like an instant quit+reopen in the Dock. If GUI/LOGO.icns is missing, the build still runs; an icon is only passed when that file exists.
+   macOS uses PyInstaller --onefile + --windowed: the Dock may briefly quit/reopen once while the bundle unpacks (normal). --onedir bundles have been seen to crash at startup (_struct / bootstrap) with some Python+PyInstaller combos, so the script keeps onefile for reliability. If GUI/LOGO.icns is missing, the build still runs.
 
 3) Run without packaging (debug)
 
@@ -28,7 +28,7 @@ Legacy one-liner (not maintained; prefer compile_onedir.py above)
 
 macOS example:
 
-   pyinstaller run.py --onedir --windowed --name "NX Optimizer" --add-data "GUI:GUI" --add-data "Localization:Localization" --add-data "PatchInfo:PatchInfo"
+   pyinstaller run.py --onefile --windowed --name "NX Optimizer" --add-data "GUI:GUI" --add-data "Localization:Localization" --add-data "PatchInfo:PatchInfo"
 
 ---
 

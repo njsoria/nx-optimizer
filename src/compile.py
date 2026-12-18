@@ -54,7 +54,7 @@ if __name__ == "__main__":
     elif platform.system() == "Darwin":
         command = [
             "pyinstaller",
-            "--onedir",
+            "--onefile",
             "--windowed",
             "--noconfirm",
             f"--name={program_name}",
