@@ -12,11 +12,11 @@ macOS note (from upstream maintainer): There is limited Mac-specific testing bec
 
    dependencies.py installs pyinstaller, ttkbootstrap fork, tkinterdnd2, and the rest of the stack.
 
-2) Build (macOS): matches CI — produces a zip under dist/ containing NX Optimizer.app
+2) Build (macOS): produces a zip under dist/ containing NX Optimizer.app
 
    python compile_onedir.py
 
-   If GUI/LOGO.icns is missing, the build still runs; an icon is only passed to PyInstaller when that file exists.
+   macOS uses PyInstaller --onedir (not --onefile): onefile bundles re-launch themselves after unpacking, which looks like an instant quit+reopen in the Dock. If GUI/LOGO.icns is missing, the build still runs; an icon is only passed when that file exists.
 
 3) Run without packaging (debug)
 
@@ -28,7 +28,7 @@ Legacy one-liner (not maintained; prefer compile_onedir.py above)
 
 macOS example:
 
-   pyinstaller run.py --onefile --name NX_Optimizer --add-data "GUI:GUI" --add-data "Localization:Localization" --add-data "PatchInfo:PatchInfo" --windowed
+   pyinstaller run.py --onedir --windowed --name "NX Optimizer" --add-data "GUI:GUI" --add-data "Localization:Localization" --add-data "PatchInfo:PatchInfo"
 
 ---
 

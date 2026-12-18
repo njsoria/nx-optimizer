@@ -85,9 +85,11 @@ if __name__ == "__main__":
         )
 
     elif platform.system() == "Darwin":
+        # --onedir (not --onefile): onefile .app extracts and re-execs, which looks like
+        # quit+relaunch at startup and is deprecated for windowed macOS bundles in PyInstaller 6+.
         command = [
             "pyinstaller",
-            "--onefile",
+            "--onedir",
             "--windowed",
             "--noconfirm",
             f"--name={program_name}",
