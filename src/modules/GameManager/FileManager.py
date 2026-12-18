@@ -444,9 +444,20 @@ class FileManager:
         filemgr.mod_blacklist = []
         filemgr.mod_whitelist = []
 
+        def run_on_ui(fn):
+            """Tk is not thread-safe; worker thread must marshal UI updates (macOS + PyInstaller .app)."""
+            filemgr._window.after(0, fn)
+
         def timer(value):
-            ProgressBar.progress_bar["value"] = value
-            filemgr._window.update_idletasks()
+            def ui():
+                if ProgressBar.progress_bar is not None:
+                    ProgressBar.progress_bar["value"] = value
+                filemgr._window.update_idletasks()
+
+            run_on_ui(ui)
+
+        def progress_message(msg):
+            run_on_ui(lambda m=msg: ProgressBar.string.set(m))
 
         def run_tasklists(tasklist):
             com = 100 // len(tasklist)
@@ -456,7 +467,7 @@ class FileManager:
                 task
                 time.sleep(0.05)
 
-            ProgressBar.End(filemgr._manager)
+            run_on_ui(lambda: ProgressBar.End(filemgr._manager))
 
         def run_tasks():
             if mode == "Cheats":
@@ -505,7 +516,7 @@ class FileManager:
             modName = filemgr._manager._patchInfo.ModName
 
             if mode == "Cheats":
-                ProgressBar.string.set("Creating Cheat Patches.")
+                progress_message("Creating Cheat Patches.")
                 ModCreator.CreateCheats()
                 return
 
@@ -514,7 +525,7 @@ class FileManager:
                 os.makedirs(modDir, exist_ok=True)
 
                 # Update progress bar
-                ProgressBar.string.set("NX-Optimizer Patching...")
+                progress_message("NX-Optimizer Patching...")
 
                 filemgr.mod_whitelist.append(modName)
                 ini_file_path = filemgr.UltraCam_ConfigPath()
@@ -591,7 +602,7 @@ class FileManager:
                 log.info(f"{NxMode.get()}.exe is closed, working as expected.")
 
         def Disable_Mods():
-            ProgressBar.string.set(f"Disabling old mods...")
+            progress_message("Disabling old mods...")
             log.info("Disabling Outdated Mods...")
 
             # Convert the lists to sets, removing any duplicates.
